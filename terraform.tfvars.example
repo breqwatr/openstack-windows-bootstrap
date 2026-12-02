@@ -1,0 +1,29 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is git-ignored.
+
+# Name of the cloud entry in clouds.yaml
+cloud = "mycloud"
+
+# VM names: <org_code>-<environment>-win-<NN> -> ops-dev-win-01 .. ops-dev-win-03
+org_code    = "ops"
+environment = "dev"
+vm_count    = 3
+
+# IDs: openstack image list / flavor list / network list
+image_id   = "00000000-0000-0000-0000-000000000000"
+flavor_id  = "00000000-0000-0000-0000-000000000000"
+network_id = "00000000-0000-0000-0000-000000000000"
+
+boot_volume_size = 80
+# boot_volume_type = "ssd"
+# delete_volume_on_termination = false
+
+rdp_allowed_cidrs = [
+  "10.0.0.0/24",
+]
+
+# Optional metadata, merged with the baseline keys in locals.tf
+metadata = {
+  owner       = "platform-team"
+  project     = "windows-baseline"
+  cost_centre = "000000"
+}
